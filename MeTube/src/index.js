@@ -1,19 +1,21 @@
 import "dotenv/config";
-import mongoose from "mongoose";
-
-import {DB_NAME} from "./constants.js";
 import connectDB from "./db/index.js";
-
+import { app } from "./app.js";
+const port = process.env.PORT | 3000;
 
 connectDB()
+.then(()=>{
 
-
-
-import express from "express";
-const app = express();
-app.listen(process.env.PORT, ()=>{
-    console.log(`App is listening on port ${process.env.PORT}`);
+    app.listen(port,()=>{
+        console.log(`Server is running at port ${port}`);
+    })
 })
+.catch((err)=>{
+    console.log("MongoDB connection Failedd !!!",err);
+})
+
+
+
 
 // (
 //     async ()=>{
@@ -34,7 +36,3 @@ app.listen(process.env.PORT, ()=>{
     
 //     }
 // )()
-
-app.get("/", (req, res) => {
-    res.send("MeTube API is running......!!!!!");
-});
