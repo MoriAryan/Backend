@@ -16,7 +16,11 @@ cloudinary.config({
                 resource_type: "auto"
             })
             // file has been uploaded successfully
-            console.log("File is Uploaded on cloudinary: ", response.url);
+
+            fs.unlinkSync(localFilePath)
+
+            // can use this for checking status in bw or while testing
+            // console.log("File is Uploaded on cloudinary: ", response.url);
             return response;
         } catch (error) {
             fs.unlinkSync(localFilePath)

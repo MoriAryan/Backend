@@ -3,11 +3,10 @@ import { ApiError } from "../utils/apiError.js";
 import { User } from "../models/user.model.js"
 import { ApiResponse } from "../utils/apiResponse.js";
 import { uploadOnCloudinary } from "../utils/cloudinary.js";
+import { AlignVerticalDistributeStartIcon } from "lucide-react";
+import { addScaleCorrector } from "framer-motion";
 
 const registerUser = asyncHandler( async (req, res)=> {
-    
-    
-
     
     // 1. get all the user details from the frontend 
     // 2. check the validation - like not empty, email validation
@@ -47,7 +46,7 @@ const registerUser = asyncHandler( async (req, res)=> {
             
     // 3. check if user already exists: by username, email
 
-    const existedUser = User.findOne({
+    const existedUser = await User.findOne({
         $or: [{username},{email}]
     })
 
@@ -82,7 +81,7 @@ const registerUser = asyncHandler( async (req, res)=> {
         })
 
     // 7. remove pw and refresh token field from response
-    const createdUser = await User.findByID(user._id).select(
+    const createdUser = await User.findById(user._id).select(
         "-password -refreshToken"
     )
 
@@ -101,6 +100,19 @@ const registerUser = asyncHandler( async (req, res)=> {
 
    
 
+})
+
+const loginUser = asyncHandler( async (req,res) => {
+
+    // take the input from the user like username/email and pw 
+    // check for validation
+    // check if the user mail or username exists or not 
+    // if exists then unhash the pw and check if the pw is correct or not
+    // if correct then enter the tokens info to the cookies field of the user browser
+    // send the success response
+
+
+    // 1. req body -> data
 })
 
 
